@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Moodboard Prestige</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700&family=Pinyon+Script&family=Montserrat:wght@300;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #FAF9F6;
+            --gold: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --tape-color: rgba(0, 0, 0, 0.8);
+        }
+
+        body {
+            background-color: #f0ede9;
+            display: flex;
+            justify-content: center;
+            padding: 50px 20px;
+            margin: 0;
+        }
+
+        /* --- LE CANVAS --- */
+        .moodboard {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            aspect-ratio: 16 / 10;
+            background-color: var(--bg-paper);
+            background-image: radial-gradient(#d1d1d1 0.5px, transparent 0.5px); /* Grain papier */
+            background-size: 20px 20px;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.15);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* --- TITRE CENTRAL ÉDITORIAL --- */
+        .editorial-header {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .editorial-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-style: italic;
+            color: #1c1917;
+            margin: 0;
+            letter-spacing: -0.03em;
+            line-height: 0.8;
+        }
+
+        .editorial-header .cursive {
+            font-family: 'Pinyon Script', cursive;
+            font-size: clamp(4rem, 10vw, 8rem);
+            color: #78716c;
+            margin-top: -20px;
+            display: block;
+        }
+
+        /* --- ÉLÉMENTS GRAPHIQUES --- */
+        .mb-item {
+            position: absolute;
+            background: white;
+            padding: 10px 10px 40px 10px; /* Style Polaroïd */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .mb-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: sepia(0.1) contrast(1.05); /* Filtre unifiant */
+        }
+
+        /* --- EFFET SCOTCH DÉCHIRÉ --- */
+        .taped::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            width: 80px;
+            height: 25px;
+            background: var(--tape-color);
+            transform: translateX(-50%) rotate(-2deg);
+            opacity: 0.85;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); /* Bords déchirés */
+            -webkit-mask-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); /* Texture scotch */
+            z-index: 100;
+        }
+
+        /* --- SWATCHES DE COULEUR --- */
+        .swatch {
+            position: absolute;
+            width: 12%;
+            aspect-ratio: 1;
+            border-radius: 2px;
+            z-index: 5;
+        }
+
+        .swatch::after {
+            content: 'HEX F4C2C2';
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: 0.2em;
+            color: #a8a29e;
+        }
+
+        /* --- POSITIONNEMENT "ORGANIC DUMP" --- */
+        .pos-1 { top: 5%; left: 3%; width: 22%; transform: rotate(-3deg); }
+        .pos-2 { top: -2%; left: 30%; width: 18%; transform: rotate(2deg); }
+        .pos-3 { top: 10%; right: 28%; width: 20%; transform: rotate(-1deg); }
+        .pos-4 { top: 5%; right: 2%; width: 22%; transform: rotate(4deg); }
+
+        .swatch-1 { top: 25%; left: 22%; background: #FDF2F2; transform: rotate(15deg); }
+        .swatch-2 { bottom: 20%; right: 25%; background: #EFF6FF; transform: rotate(-10deg); }
+
+        .pos-5 { bottom: 5%; left: -2%; width: 25%; transform: rotate(2deg); }
+        .pos-6 { bottom: 10%; left: 28%; width: 22%; transform: rotate(-4deg); }
+        .pos-7 { bottom: -5%; right: 35%; width: 20%; transform: rotate(1deg); }
+        .pos-8 { bottom: 8%; right: 4%; width: 24%; transform: rotate(-2deg); }
+
+        /* Filet d'or décoratif */
+        .gold-line {
+            position: absolute;
+            height: 1px;
+            width: 300px;
+            background: var(--gold);
+            top: 45%;
+            left: 5%;
+            transform: rotate(-15deg);
+            opacity: 0.5;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="moodboard">
+        <div class="gold-line"></div>
+
+        <div class="editorial-header">
+            <h1>L'Esquisse</h1>
+            <span class="cursive">bucolique</span>
+        </div>
+
+        <div class="mb-item taped pos-1">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&auto=format" alt="Wedding">
+        </div>
+
+        <div class="mb-item taped pos-2">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=500&auto=format" alt="Flowers">
+        </div>
+
+        <div class="mb-item pos-3">
+            <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=500&auto=format" alt="Detail">
+        </div>
+
+        <div class="mb-item taped pos-4">
+            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&auto=format" alt="Portrait">
+        </div>
+
+        <div class="mb-item taped swatch swatch-1"></div>
+        <div class="mb-item taped swatch swatch-2"></div>
+
+        <div class="mb-item taped pos-5">
+            <img src="https://images.unsplash.com/photo-1544480542-9507d81944ee?w=500&auto=format" alt="Table">
+        </div>
+
+        <div class="mb-item pos-6">
+            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=500&auto=format" alt="Couple">
+        </div>
+
+        <div class="mb-item taped pos-7">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=500&auto=format" alt="Cake">
+        </div>
+
+        <div class="mb-item taped pos-8">
+            <img src="https://images.unsplash.com/photo-1465495910483-0d674575f49a?w=500&auto=format" alt="Exit">
+        </div>
+    </div>
+
+</body>
+</html>
