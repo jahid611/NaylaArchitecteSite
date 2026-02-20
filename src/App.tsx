@@ -3,10 +3,10 @@ import type { Variants } from 'framer-motion'
 import { useState, useEffect, useRef } from 'react'
 import type { MouseEvent } from 'react'
 import { 
-  ArrowRight, Play, Sparkles, 
-  Calculator, Globe, Clock, Plane, 
-  Building2, MapPin, Briefcase, X, ZoomIn, CheckCircle2, Menu,
-  FileText, Ruler, Component, Camera, HardHat, BoxSelect,
+  ArrowRight, Play,
+  Calculator, Globe,
+  Building2, Briefcase, X, Menu,
+  Ruler, Component, HardHat, BoxSelect,
   Brain, PenTool, Smartphone, Palette, Lock, Zap,
   Layers, PenLine, FolderKanban, ShieldCheck, MessageCircle, Trello, GraduationCap
 } from 'lucide-react'
